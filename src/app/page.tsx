@@ -1,65 +1,94 @@
-import Image from "next/image";
+import { Hero } from "./components/Hero";
+import { FilterSection } from "./components/FilterSection";
+import { ProductCard, ProductData } from "./components/ProductCard";
+import { FloatingChat } from "./components/FloatingChat";
 
-export default function Home() {
+const mockProducts: ProductData[] = [
+  {
+    id: "1",
+    category: "Tài khoản AI",
+    title: "Tài Khoản ChatGPT",
+    priceRange: { min: "169.000đ", max: "439.000đ" },
+    packages: [
+      { name: "Tài khoản Chat GPT dùng chung", duration: "1 tháng", price: "169.000đ" },
+      { name: "Tài khoản Chat GPT dùng chung", duration: "2 tháng", price: "269.000đ" },
+      { name: "Tài khoản ChatGPT PLUS cấp sẵn", duration: "1 tháng", price: "300.000đ" },
+      { name: "Tài khoản Chat GPT dùng chung", duration: "3 tháng", price: "399.000đ" },
+      { name: "Nâng cấp Chat GPT Plus", duration: "1 tháng", price: "439.000đ" },
+    ],
+  },
+  {
+    id: "2",
+    category: "Học lập trình, Tài khoản AI",
+    title: "Tài Khoản Claude AI Pro/Opus",
+    priceRange: { min: "429.000đ", max: "1.799.000đ" },
+    packages: [
+      { name: "Nâng cấp Claude AI Pro", duration: "1 tháng", price: "429.000đ" },
+      { name: "Nâng cấp Claude AI Max 5X", duration: "1 tháng", price: "1.799.000đ" },
+    ],
+  },
+  {
+    id: "3",
+    category: "Học lập trình, Tài khoản AI",
+    title: "Tài Khoản Codecademy Pro",
+    priceRange: { min: "299.000đ", max: "399.000đ" },
+    packages: [
+      { name: "Tài khoản Codecademy Pro", duration: "6 tháng", price: "299.000đ" },
+      { name: "Tài khoản Codecademy Pro", duration: "12 tháng", price: "399.000đ" },
+    ],
+  },
+  {
+    id: "4",
+    category: "Phần mềm bản quyền, Tài khoản AI",
+    title: "Tài Khoản Copilot Pro",
+    priceRange: { min: "99.000đ", max: "499.000đ" },
+    packages: [
+      { name: "Nâng Cấp Copilot Pro (tặng kèm office)", duration: "1 tháng", price: "99.000đ" },
+      { name: "Nâng Cấp Copilot Pro (tặng kèm office)", duration: "3 tháng", price: "249.000đ" },
+      { name: "Nâng Cấp Copilot Pro (tặng kèm office)", duration: "12 tháng", price: "499.000đ" },
+    ],
+  },
+];
+
+export default function App() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-[#F0F4F8] font-sans text-slate-900 selection:bg-[#5896FA]/20 selection:text-[#5F84EC] relative">
+      {/* Background Ambient Glows */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[#5896FA]/15 rounded-full blur-[120px] mix-blend-multiply" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#5F84EC]/15 rounded-full blur-[120px] mix-blend-multiply" />
+        <div className="absolute top-[30%] left-[60%] w-[40vw] h-[40vw] bg-[#5896FA]/10 rounded-full blur-[100px] mix-blend-multiply" />
+      </div>
+
+      <div className="relative z-10">
+        <main>
+          <Hero />
+
+          <FilterSection />
+
+          {/* Product List Section */}
+          <section className="py-6 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-5 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <h2 className="text-xl font-bold tracking-tight text-slate-900 drop-shadow-sm">
+                  AI & tự động hóa
+                </h2>
+                <span className="px-2.5 py-1 rounded-full bg-white/60 border border-white/80 text-slate-600 text-sm font-medium backdrop-blur-md shadow-sm">
+                  18 sản phẩm
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+              {mockProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </section>
+        </main>
+
+        <FloatingChat />
+      </div>
     </div>
   );
 }
