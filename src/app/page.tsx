@@ -52,12 +52,16 @@ const mockProducts: ProductData[] = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#F0F4F8] font-sans text-slate-900 selection:bg-[#5896FA]/20 selection:text-[#5F84EC] relative">
+    <div className="min-h-screen font-sans text-slate-900 selection:bg-[#5896FA]/20 selection:text-[#5F84EC] relative" style={{
+        background: "#dde4f0",
+        backgroundImage: "linear-gradient(rgba(140,160,210,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(140,160,210,0.18) 1px, transparent 1px)",
+        backgroundSize: "48px 48px",
+      }}>
       {/* Background Ambient Glows */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[#5896FA]/15 rounded-full blur-[120px] mix-blend-multiply" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#5F84EC]/15 rounded-full blur-[120px] mix-blend-multiply" />
-        <div className="absolute top-[30%] left-[60%] w-[40vw] h-[40vw] bg-[#5896FA]/10 rounded-full blur-[100px] mix-blend-multiply" />
+        <div className="absolute top-[-10%] left-[-5%] w-[60vw] h-[60vw] rounded-full blur-[120px]" style={{ background: "radial-gradient(circle, rgba(120,160,255,0.45) 0%, transparent 70%)" }} />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[55vw] h-[55vw] rounded-full blur-[110px]" style={{ background: "radial-gradient(circle, rgba(160,120,255,0.35) 0%, transparent 70%)" }} />
+        <div className="absolute top-[30%] left-[50%] w-[40vw] h-[40vw] rounded-full blur-[90px]" style={{ background: "radial-gradient(circle, rgba(100,200,255,0.25) 0%, transparent 70%)" }} />
       </div>
 
       <div className="relative z-10">
@@ -73,7 +77,7 @@ export default function App() {
                 <h2 className="text-xl font-bold tracking-tight text-slate-900 drop-shadow-sm">
                   AI & tự động hóa
                 </h2>
-                <span className="px-2.5 py-1 rounded-full bg-white/60 border border-white/80 text-slate-600 text-sm font-medium backdrop-blur-md shadow-sm">
+                <span className="px-2.5 py-1 rounded-full glass text-slate-600 text-sm font-medium">
                   18 sản phẩm
                 </span>
               </div>

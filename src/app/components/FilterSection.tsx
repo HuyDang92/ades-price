@@ -27,32 +27,49 @@ export function FilterSection() {
    }, []);
 
    return (
-      <div className={cn(
-         "py-4 sticky top-0 z-40 backdrop-blur-xl border-b transition-all duration-300",
-         scrolled
-            ? "bg-white/95 border-slate-200 shadow-[0_4px_24px_0_rgba(88,150,250,0.12)]"
-            : "bg-white/60 border-white/80 shadow-none"
-      )}>
+      <div
+         className={cn(
+            "py-4 sticky top-0 z-40 transition-all duration-300",
+            scrolled
+               ? "bg-white/30 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_32px_rgba(88,150,250,0.15),inset_0_1px_0_rgba(255,255,255,0.9)]"
+               : "bg-white/40 backdrop-blur-xl border-b border-white/50 shadow-none",
+         )}
+      >
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Search and Sort Row */}
             <div className="flex flex-col sm:flex-row gap-3 mb-4">
-               <div className="relative flex-1 group bg-white rounded-3xl border-white/80 shadow-soft">
+               <div className="relative flex-1 group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                      <Search className="h-4 w-4 text-slate-400 group-focus-within:text-[#5896FA] transition-colors" />
                   </div>
                   <Input
                      type="text"
-                     className="pl-11 pr-4 h-12 bg-white border border-slate-200 rounded-full text-slate-800 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#5896FA]/30 focus-visible:border-[#5896FA]  text-sm"
+                     className="pl-11 pr-4 h-12 border-white/60 rounded-full text-slate-800 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#5896FA]/30 focus-visible:border-[#5896FA]/50 text-sm"
+                     style={{
+                        background: "rgba(255,255,255,0.55)",
+                        backdropFilter: "blur(12px)",
+                        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 8px rgba(88,150,250,0.08)",
+                     }}
                      placeholder="Tìm sản phẩm (ChatGPT, Canva, Netflix...)"
                   />
                </div>
 
                <div className="shrink-0">
                   <Select defaultValue="az">
-                     <SelectTrigger className="w-full sm:w-52 h-12! bg-white! border border-slate-200 rounded-full shadow-soft text-slate-700 text-sm px-5 focus-visible:ring-2 focus-visible:ring-[#5896FA]/30 focus-visible:border-[#5896FA] hover:bg-slate-50! transition-all">
+                     <SelectTrigger
+                        className="w-full sm:w-52 h-12! border-white/60! rounded-full! text-slate-700 text-sm px-5 focus-visible:ring-2 focus-visible:ring-[#5896FA]/30 transition-all"
+                        style={{
+                           background: "rgba(255,255,255,0.55)",
+                           backdropFilter: "blur(12px)",
+                           boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 8px rgba(88,150,250,0.08)",
+                        }}
+                     >
                         <SelectValue />
                      </SelectTrigger>
-                     <SelectContent className="bg-white! border border-slate-200 shadow-soft rounded-xl">
+                     <SelectContent
+                        className="border-white/60 rounded-xl"
+                        style={{ background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)" }}
+                     >
                         <SelectItem value="az">Sắp xếp: Tên A-Z</SelectItem>
                         <SelectItem value="price-asc">Sắp xếp: Giá tăng dần</SelectItem>
                         <SelectItem value="price-desc">Sắp xếp: Giá giảm dần</SelectItem>
@@ -73,11 +90,20 @@ export function FilterSection() {
                         key={cat.id}
                         onClick={() => setActiveCategory(cat.id)}
                         className={cn(
-                           "shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all border backdrop-blur-md",
+                           "shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all border",
                            isActive
-                              ? "bg-linear-to-r from-[#5896FA] to-[#5F84EC] border-transparent text-white shadow-md shadow-[#5896FA]/30"
-                              : "bg-white/60 border-white/80 text-slate-600 hover:bg-white hover:text-[#5896FA] shadow-soft",
+                              ? "bg-linear-to-r from-[#5896FA] to-[#7C6FEB] border-transparent text-white shadow-[0_4px_16px_rgba(88,150,250,0.4)]"
+                              : "border-white/60 text-slate-600 hover:text-[#5896FA]",
                         )}
+                        style={
+                           !isActive
+                              ? {
+                                   background: "rgba(255,255,255,0.45)",
+                                   backdropFilter: "blur(12px)",
+                                   boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8)",
+                                }
+                              : undefined
+                        }
                      >
                         {cat.label}
                         <span
@@ -94,12 +120,12 @@ export function FilterSection() {
             </div>
 
             {/* Results Summary */}
-            <div className="flex items-center justify-between pt-3 border-t border-slate-200/50">
+            <div className="flex items-center justify-between pt-3 border-t border-white/40">
                <div>
-                  <h2 className="text-sm font-semibold text-slate-800">66 sản phẩm phù hợp</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">Dữ liệu được nhóm theo category và loại sản phẩm.</p>
+                  <h2 className="text-sm font-semibold text-slate-700">66 sản phẩm phù hợp</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">Dữ liệu được nhóm theo category và loại sản phẩm.</p>
                </div>
-               <button className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5F84EC] hover:text-[#4A6AC2] bg-[#5F84EC]/10 border border-[#5F84EC]/10 hover:bg-[#5F84EC]/20 px-3 py-1.5 rounded-full transition-all backdrop-blur-sm">
+               <button className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5896FA] hover:text-[#4A6AC2] glass px-3 py-1.5 rounded-full transition-all hover:-translate-y-0.5">
                   <X className="w-3.5 h-3.5" />
                   Xóa lọc
                </button>
